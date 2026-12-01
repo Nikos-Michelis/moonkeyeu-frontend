@@ -2,6 +2,9 @@ import {createContext, useContext, useEffect, useMemo} from "react";
 import toast from "react-hot-toast";
 import {useSimpleQuery} from "@/services/queries.jsx";
 
+const htmlToText = (html) =>
+    html ? new DOMParser().parseFromString(html, "text/html").body.textContent.trim() : html;
+
 export const NasaApodContext = createContext({
     nasaApod: null,
     isPending: false,
@@ -25,13 +28,20 @@ export const NasaApodProvider = ({ children }) => {
         isError && toast.error("Oops! Something went wrong with the Nasa Apod API.");
     }, [isError]);
 
+    const nasaApod = useMemo(() => data && {
+        ...data,
+        explanation: htmlToText(data.explanation).replace(/^Explanation:\s*/i, ""),
+        copyright: htmlToText(data.copyright),
+        credit: htmlToText(data.credit),
+    }, [data]);
+
     const providerValues = useMemo(()=> (
         {
-            data,
+            data: nasaApod,
             isError,
             isPending,
             isFetching
-        }),[data, isError, isPending, isFetching ])
+        }),[nasaApod, isError, isPending, isFetching ])
 
     return (
         <NasaApodContext.Provider value={providerValues}>

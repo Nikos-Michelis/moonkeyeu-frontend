@@ -28,7 +28,7 @@ const NasaApod = ({nasaApod, isPendingNasaApod, isFetchingNasaApod, isErrorNasaA
                         contentConfig={contentConfig}>
                         {nasaApod ? (
                             <NewsArticle
-                                imageSrc={nasaApod.url}
+                                imageSrc={nasaApod.hdurl}
                                 url="/nasa-apod"
                                 title={nasaApod.title}
                                 author="NASA"

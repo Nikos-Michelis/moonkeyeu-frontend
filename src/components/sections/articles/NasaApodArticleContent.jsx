@@ -17,12 +17,12 @@ const NasaApodArticleContent = ({data}) => {
             </div>
             <div className="container article__overview flex flex-column justify-center align-center" data-type="full-bleed">
                 <div className="article__image-box article__image-box--nasa-apod">
-                    <LinkButton to={data?.url} className="btn--transparent hover scale-small pos-absolute right-2 top-2" isExternal={true}>
+                    <LinkButton to={data?.hdurl} className="btn--transparent hover scale-small pos-absolute right-2 top-2" isExternal={true}>
                         <FontAwesomeIcon icon={faExpand} />
                     </LinkButton>
                     <Img
-                        src={data?.url}
-                        alt={data?.title || "default"}
+                        src={data?.hdurl}
+                        alt={data?.alt || data?.title || "default"}
                         className="article__image article__image--nasa-apod"
                         defaultSrc={`${import.meta.env.VITE_CLOUDFRONT_URL}/assets/logo/moonkeyeu-logo.svg`}
                     />
