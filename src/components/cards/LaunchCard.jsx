@@ -26,8 +26,9 @@ import {YouTubeEmbed} from "@/components/api/youtube-window/YouTubeEmbed.jsx";
 import ShareContent from "@/components/modal/ShareContent.jsx";
 import useLuxonDateTime from "@/hooks/time/useLuxonDateTime.jsx";
 
-const LaunchCard = ({ navUrl, id, agency, fullname, net, location, image, status:launchStatus, video_urls, isBookmarked = false, cardStyles }) => {
+const LaunchCard = ({ navUrl, id, agency, fullname, net, location, launch_image, config_image, status:launchStatus, video_urls, isBookmarked = false, cardStyles }) => {
     const baseUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+    const image = launch_image?.image_url ? launch_image : config_image;
     const [open, setOpen] = useState(false);
     const [shareOpen, setShareOpen] = useState(false);
     const { name } = useParams();

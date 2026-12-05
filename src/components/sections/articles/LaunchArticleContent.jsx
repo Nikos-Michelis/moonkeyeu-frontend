@@ -35,6 +35,7 @@ const LaunchArticleContent = ({ data }) => {
     const spacecraftStage = launchData.rocket?.spacecraft_stage || [];
     const programs = launchData?.programs || [];
     const rocketConfig = launchData.rocket?.configuration || {};
+    const launchImage = launchData?.launch_image?.image_url ? launchData.launch_image : launchData?.config_image;
     const zonedDateTime = getZonedDateTime(launchData.net);
     const isSuccessfulOrGo = launchData?.status === 'Launch Successful' || launchData?.status === 'Go for Launch';
     const formattedZonedDateTime = getFormattedDateTime(zonedDateTime, 'MMMM dd, yyyy - hh:mm a ZZZZ');
@@ -59,8 +60,8 @@ const LaunchArticleContent = ({ data }) => {
                 }
                 <div className="article__image-box">
                     <Img
-                        src={rocketConfig?.image?.image_url}
-                        alt={rocketConfig?.image?.name || "default"}
+                        src={launchImage?.image_url}
+                        alt={launchImage?.name || "default"}
                         className="article__image"
                         defaultSrc={`${import.meta.env.VITE_CLOUDFRONT_URL}/assets/logo/moonkeyeu-logo.svg`}
                     />
