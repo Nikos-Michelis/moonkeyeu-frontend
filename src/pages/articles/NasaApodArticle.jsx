@@ -7,7 +7,7 @@ import NasaApodArticleContent from "@/components/sections/articles/NasaApodArtic
 
 function NasaApodArticle(){
     const nasaApodQuery = useNasaApod();
-    const data = nasaApodQuery?.data || [];
+    const data = nasaApodQuery?.data || {};
 
     const contentConfig = {
         component: SkeletonArticleLoader,
@@ -18,15 +18,15 @@ function NasaApodArticle(){
             <Head
                 title={data?.title}
                 description={data?.explanation}
-                image={data?.url}
-                alt={data?.title}
+                image={data?.hdurl}
+                alt={data?.alt || data?.title}
                 type="article"
             />
             <JsonLdGeneric
                 title={data?.title}
                 description={data?.explanation}
-                image={data?.url}
-                alt={data?.title}
+                image={data?.hdurl}
+                alt={data?.alt || data?.title}
             />
             <ArticleContentSection
                 isPending={nasaApodQuery?.isPending}
